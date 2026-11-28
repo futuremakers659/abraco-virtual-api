@@ -7,6 +7,7 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// API-01, API-03, API-04: Grupos de Apoio à Recuperação
 model GrupoApoio {
   id        String   @id @default(uuid())
   nome      String
@@ -18,9 +19,22 @@ model GrupoApoio {
   criadoEm  DateTime @default(now())
 }
 
+// API-06, API-07: Diário Emocional com Pseudo-anonimização (LGPD)
 model RegistroHumor {
-  id           String   @id @default(uuid())
-  humor        String   // bem, ansioso, triste, em recuperacao
-  comentario   String
-  dataRegistro DateTime @default(now())
+  id               String   @id @default(uuid())
+  humor            String   // otimo, bem, neutro, ansioso, triste, recuperacao
+  comentario       String
+  nivelEnergia     Int      @default(3)
+  usuarioAnonimoId String   @default("anonimo")
+  dataRegistro     DateTime @default(now())
+}
+
+// API-08: Rede Pessoal de Contatos de Confiança
+model ContatoConfianca {
+  id               String   @id @default(uuid())
+  nome             String
+  telefone         String
+  parentesco       String?
+  usuarioAnonimoId String   @default("anonimo")
+  criadoEm         DateTime @default(now())
 }
