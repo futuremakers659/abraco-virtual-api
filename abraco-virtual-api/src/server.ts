@@ -6,7 +6,8 @@ const app = express();
 const prisma = new PrismaClient();
 const PORT = process.env.PORT || 3333;
 
-app.use(cors());
+const origensPermitidas = (process.env.CORS_ORIGIN || '*').split(',').map((o) => o.trim());
+app.use(cors({ origin: origensPermitidas.includes('*') ? '*' : origensPermitidas }));
 app.use(express.json());
 
 // TAREFA API-02: Healthcheck e status do serviço
@@ -23,7 +24,7 @@ app.get('/api/status', (req: Request, res: Response) => {
   return res.json({
     status: 'UP',
     timestamp: new Date().toISOString(),
-    database: 'SQLite (Prisma)',
+    database: 'PostgreSQL (Prisma)',
     privacidade: 'LGPD compliant (dados sensíveis pseudo-anonimizados)'
   });
 });
@@ -179,6 +180,25 @@ app.post('/api/contatos-confianca', async (req: Request, res: Response) => {
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: 'Erro ao cadastrar contato de confianca.' });
+  }
+});
+
+// Exclusão de registros (correção: CRUD completo)
+app.delete('/api/humor/:id', async (req: Request, res: Response) => {
+  try {
+    await prisma.registroHumor.delete({ where: { id: String(req.params.id) } });
+    return res.status(204).send();
+  } catch {
+    return res.status(404).json({ error: 'Registro de humor nao encontrado.' });
+  }
+});
+
+app.delete('/api/contatos-confianca/:id', async (req: Request, res: Response) => {
+  try {
+    await prisma.contatoConfianca.delete({ where: { id: String(req.params.id) } });
+    return res.status(204).send();
+  } catch {
+    return res.status(404).json({ error: 'Contato nao encontrado.' });
   }
 });
 
