@@ -83,7 +83,7 @@ app.get('/api/emergencia', (req: Request, res: Response) => {
       telefone: '192',
       tipo: 'Socorro Médico e Emergência Psiquiátrica',
       horario: '24 horas por dia, gratuito',
-      site: 'https://www.gov.br/saude/pt-br/composicao/saes/samu-192'
+      site: 'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192'
     },
     {
       nome: 'Alcoólicos Anônimos (AA) do Brasil',
@@ -196,7 +196,7 @@ app.delete('/api/humor/:id', async (req: Request, res: Response) => {
 app.delete('/api/contatos-confianca/:id', async (req: Request, res: Response) => {
   try {
     await prisma.contatoConfianca.delete({ where: { id: String(req.params.id) } });
-    return res.status(204).send();
+    return res.status(404).json({ error: 'Contato nao encontrado.' });
   } catch {
     return res.status(404).json({ error: 'Contato nao encontrado.' });
   }
