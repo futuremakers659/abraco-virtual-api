@@ -83,7 +83,7 @@ app.get('/api/emergencia', (req: Request, res: Response) => {
       telefone: '192',
       tipo: 'Socorro Médico e Emergência Psiquiátrica',
       horario: '24 horas por dia, gratuito',
-      site: 'https://www.gov.br/saude'
+      site: 'https://www.gov.br/saude/pt-br/composicao/saes/samu-192'
     },
     {
       nome: 'Alcoólicos Anônimos (AA) do Brasil',
